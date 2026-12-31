@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#123d58">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; img-src 'self' blob:; media-src 'self' blob:">
+<title>Anumathi · Authenticator</title>
+<link rel="icon" href="icon.svg">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+<script defer src="qr.js"></script>
+<script type="module" src="app.js"></script>
+<header><img src="icon.svg" width="44" alt="">Anumathi<button hidden id="lock" class="soft">Lock</button></header>
+<main>
+<section id="gate">
+<small>AUTHENTICATOR</small>
+<h1 id="title">Create your vault</h1>
+<p id="info">Keep your sign-in codes on this device. Choose a unique passphrase you can remember. It can't be reset.</p>
+<form id="login">
+<label>Passphrase<input required id="pass" type="password" minlength="12" autocomplete="new-password" placeholder="At least 12 characters"></label>
+<label id="again">Confirm passphrase<input id="confirm" type="password" autocomplete="new-password"></label>
+<button id="go">Create vault</button>
+</form>
+<label class="soft button" id="restore">Restore encrypted backup<input type="file" id="backup" accept=".json,application/json" hidden></label>
+<p id="hint">On iPhone, add to Home Screen first, then set up your vault in the installed app.</p>
+</section>
+<section hidden id="home">
+<small>ON THIS DEVICE</small>
+<h1>Your codes</h1>
+<input type="search" hidden id="search" placeholder="Search accounts" aria-label="Search accounts">
+<div id="cards"></div>
+<button id="add">＋ Add account</button>
+<button id="export" class="soft">Save encrypted backup</button>
+<p>Save a new backup after changes. Clearing site data or losing this device can erase your vault.</p>
+</section>
+<section hidden id="editor">
+<small>NEW ACCOUNT</small>
+<h1>Add an account</h1>
+<div class="row"><button id="scan">Scan QR</button><label class="soft button">QR image<input hidden type="file" accept="image/*" id="photo"></label></div>
+<video hidden muted playsinline id="video"></video>
+<p id="guide">Or enter your setup details below.</p>
+<form id="entry" autocomplete="off">
+<label>Service<input id="issuer" maxlength="200" placeholder="GitHub"></label>
+<label>Account<input id="name" maxlength="200" required placeholder="you@example.com"></label>
+<label>Setup key<input id="secret" type="password" required autocomplete="off" spellcheck="false"></label>
+<details><summary>Code settings</summary>
+<div class="row"><label>Algorithm<select id="algorithm"><option>SHA1</option><option>SHA256</option><option>SHA512</option></select></label>
+<label>Digits<select id="digits"><option>6</option><option>8</option></select></label>
+<label>Seconds<input id="period" required type="number" min="1" max="300" value="30"></label></div></details>
+<button>Save account</button>
+<button class="soft" type="button" id="cancel">Cancel</button>
+</form></section>
+<p role="alert" id="message"></p>
+</main>
+</html>

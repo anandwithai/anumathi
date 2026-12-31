@@ -1,0 +1,34 @@
+:root{color-scheme:light dark;--bg:#edf4f8;--ink:#123d58;--card:white;--sub:#526b7c;--soft:#e3eff5;--border:#b9cedb;--accent:#126955}
+@media(prefers-color-scheme:dark){:root{--bg:#091825;--ink:#ebf6ff;--card:#132b3e;--sub:#a7c1d1;--soft:#203f55;--border:#406073;--accent:#90e8d5}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:auto;max-width:530px;padding:24px 16px 50px;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif}
+header,.row{display:flex;gap:10px;align-items:center}
+header{font-size:23px;font-weight:750;letter-spacing:-1px;margin-bottom:32px}
+header button,.row button:last-child{width:auto;margin:0 0 0 auto}
+section,article{background:var(--card);padding:clamp(18px,5vw,32px);border-radius:24px;box-shadow:0 8px 28px #10293809}
+small{font-size:11px;font-weight:800;letter-spacing:2px;color:var(--accent)}
+h1{font-size:29px;letter-spacing:-1px;margin:6px 0 16px;line-height:1.15}
+p,summary{color:var(--sub);font-size:15px}
+label{display:block;font-weight:600;font-size:14px;margin-top:14px;min-width:0}
+input,select,button,.button{display:block;width:100%;font:inherit;font-size:16px;color:inherit;padding:13px;border:1px solid var(--border);border-radius:13px;background:var(--card);margin:6px 0}
+button,.button{cursor:pointer;text-align:center;font-weight:650;background:#165675;color:white;border:none;margin-top:16px}
+button:active,.button:active{opacity:.7}
+.soft{background:var(--soft);color:var(--ink);margin-top:10px}
+#lock,.remove{padding:9px 14px;margin:0 0 0 auto;font-size:14px}
+#hint,#home p{font-size:13px;margin:20px 0 0}
+#home{background:none;padding:0;box-shadow:none}
+article{padding:18px;margin:14px 0;overflow-wrap:anywhere}
+article p{margin:0}
+article strong{font-size:18px}
+.code{font:700 clamp(24px,7vw,34px) monospace;letter-spacing:1px;background:none;color:var(--ink);padding:0;text-align:left;width:auto;margin:14px 0}
+.code:after{content:'Copy';font:600 12px system-ui;color:var(--accent);margin-left:10px}
+.code.copied:after{content:'Copied'}
+time{margin-left:auto;color:var(--accent);font-variant-numeric:tabular-nums}
+progress{display:block;width:100%;height:6px;accent-color:#20987e}
+.row>*{min-width:0}
+#editor .row>*{flex:1;margin:0}
+details{margin:18px 0}
+summary{cursor:pointer;margin-bottom:10px}
+video{width:100%;max-height:230px;border-radius:14px;margin-top:12px}
+#message:not(:empty){position:sticky;bottom:10px;padding:14px;background:#ffe5dd;color:#822014;border-radius:12px}
